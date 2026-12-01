@@ -1,0 +1,6 @@
+{
+  "name": "Guía Interactiva APA 7 · UNIFÉ",
+  "description": "Manual interactivo de citación, referencias bibliográficas y generador de citas APA 7.ª edición adaptado a los criterios institucionales de la UNIFÉ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

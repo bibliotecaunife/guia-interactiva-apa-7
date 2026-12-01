@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-unife-green: #007A33;
+  --color-unife-green-dark: #06421E;
+  --color-unife-green-soft: #E5F0E9;
+  --color-unife-gold: #C69214;
+  --color-unife-gold-dark: #8A6305;
+  --color-unife-gold-soft: #FBF6E8;
+  --color-canvas: #F7F9F7;
+  --color-ink: #14241B;
+  --color-ink-muted: #4A5E52;
+  --color-hairline: #D8E2DB;
+  --color-card-border: #4A3219;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.apa-hanging-indent {
+  padding-left: 2.25rem;
+  text-indent: -2.25rem;
+}
+
+.apa-block-quote {
+  padding-left: 2.25rem;
+}
+
+/* Custom subtle scrollbar for horizontal tabs on compact viewports */
+.tabs-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.tabs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tabs-scroll::-webkit-scrollbar-thumb {
+  background: #cbd8cf;
+  border-radius: 9999px;
+}
+
+@keyframes manualFadeCycle {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-manual-fade {
+  animation: manualFadeCycle 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-manual-fade {
+    animation: none;
+    opacity: 1;
+  }
+}
