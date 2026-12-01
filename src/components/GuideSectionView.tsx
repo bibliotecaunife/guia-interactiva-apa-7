@@ -27,6 +27,9 @@ const TAB_TO_GENERATOR: Record<Exclude<TabId, 'generador'>, GeneratorSourceType>
   ia: 'ia',
 };
 
+const SOFT_BORDER = 'border-[#c5d8cc]';
+const SOFT_DIVIDER = 'border-[#dce6e0]';
+
 export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoToGenerator }) => {
   const [activeInTextId, setActiveInTextId] = useState<'corta' | 'bloque' | 'parafrasis'>('corta');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -56,7 +59,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
   return (
     <div className="space-y-10">
       {/* Intro Banner */}
-      <section className="bg-white border-2 border-[var(--color-card-border)] rounded-lg p-6 sm:p-8">
+      <section className={`bg-white border ${SOFT_BORDER} rounded-lg p-6 sm:p-8`}>
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
           <div className="max-w-4xl space-y-3">
             <div className="text-xs font-medium text-[var(--color-unife-green-dark)] tracking-wide">
@@ -73,14 +76,14 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
           <button
             type="button"
             onClick={() => onGoToGenerator(TAB_TO_GENERATOR[guide.id])}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[var(--color-unife-green-dark)] bg-[var(--color-unife-green-soft)] hover:bg-[#DFECE3] border-2 border-[var(--color-unife-green)]/40 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-unife-green)]"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[var(--color-unife-green-dark)] bg-[var(--color-unife-green-soft)] hover:bg-[#DFECE3] border border-[#b6cfc0] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-unife-green)]"
           >
             <Wand2 className="w-4 h-4 text-[var(--color-unife-green)]" aria-hidden="true" />
             Generar cita de {guide.shortTitle}
           </button>
         </div>
 
-        <div className="mt-6 bg-[var(--color-unife-gold-soft)] border-2 border-[var(--color-card-border)] rounded-md p-4 flex items-start gap-3">
+        <div className="mt-6 bg-[var(--color-unife-gold-soft)] border border-[#e3d2a8] rounded-md p-4 flex items-start gap-3">
           <Info className="w-5 h-5 text-[var(--color-unife-gold-dark)] shrink-0 mt-0.5" aria-hidden="true" />
           <p className="text-sm leading-relaxed text-[var(--color-ink)]">
             {guide.calloutNote}
@@ -90,7 +93,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
 
       {/* Extra Guidance shown prominently near the top for quick comparison */}
       {guide.extraGuidance && (
-        <section className="bg-[var(--color-unife-green-soft)] border-2 border-[var(--color-card-border)] rounded-lg p-6 space-y-4">
+        <section className={`bg-[var(--color-unife-green-soft)] border ${SOFT_BORDER} rounded-lg p-6 space-y-4`}>
           <h3 className="text-lg font-bold text-[var(--color-unife-green-dark)]">
             {guide.extraGuidance.title}
           </h3>
@@ -98,7 +101,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
             {guide.extraGuidance.items.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-white border-2 border-[var(--color-card-border)] rounded-md p-4 space-y-1.5"
+                className={`bg-white border ${SOFT_BORDER} rounded-md p-4 space-y-1.5`}
               >
                 <h4 className="text-sm font-semibold text-[var(--color-ink)]">
                   {item.heading}
@@ -118,7 +121,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
       {/* SECCIÓN 1: CÓMO CITAR EN EL TEXTO                                    */}
       {/* =================================================================== */}
       <section aria-labelledby="heading-intext" className="space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[var(--color-hairline)] pb-4">
+        <div className={`flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b ${SOFT_DIVIDER} pb-4`}>
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-semibold text-[var(--color-unife-green)]">
               <BookMarked className="w-4 h-4" aria-hidden="true" />
@@ -129,11 +132,11 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
             </h3>
           </div>
 
-          {/* Interactive selector for Short Quote / Block Quote / Paraphrase (Larger & +2px border) */}
+          {/* Interactive selector for Short Quote / Block Quote / Paraphrase */}
           <div
             role="tablist"
             aria-label="Tipo de cita en el texto"
-            className="inline-flex flex-wrap items-center gap-2 p-2 bg-[#F3EFE8] border-[3px] border-[var(--color-card-border)] rounded-xl self-start sm:self-auto max-w-full"
+            className={`inline-flex flex-wrap items-center gap-2 p-1.5 bg-[#F4F7F5] border ${SOFT_BORDER} rounded-xl self-start sm:self-auto max-w-full`}
           >
             {guide.inTextExamples.map((ex) => {
               const active = ex.id === activeExample.id;
@@ -144,10 +147,10 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                   type="button"
                   aria-selected={active}
                   onClick={() => setActiveInTextId(ex.id)}
-                  className={`px-4 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base font-bold rounded-lg border-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-unife-green)] ${
+                  className={`px-4 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base font-bold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-unife-green)] ${
                     active
-                      ? 'bg-[var(--color-unife-green-dark)] text-white border-[#032611] shadow-sm'
-                      : 'bg-white text-[var(--color-ink)] border-[var(--color-card-border)] hover:bg-[var(--color-unife-green-soft)]'
+                      ? 'bg-[var(--color-unife-green-dark)] text-white border-[var(--color-unife-green-dark)] shadow-xs'
+                      : `bg-white text-[var(--color-ink)] ${SOFT_BORDER} hover:bg-[var(--color-unife-green-soft)]`
                   }`}
                 >
                   {ex.label}
@@ -158,8 +161,8 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
         </div>
 
         {/* Active Citation Type Card */}
-        <div className="bg-white border-2 border-[var(--color-card-border)] rounded-lg p-6 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-[var(--color-hairline)]">
+        <div className={`bg-white border ${SOFT_BORDER} rounded-lg p-6 space-y-6`}>
+          <div className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b ${SOFT_DIVIDER}`}>
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs text-[var(--color-ink-muted)]">
                 <span className="font-semibold text-[var(--color-unife-green-dark)]">
@@ -176,7 +179,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {/* Parenthetical Card */}
-            <div className="bg-[#FBFDFB] border-2 border-[var(--color-card-border)] rounded-md p-5 flex flex-col justify-between gap-4">
+            <div className={`bg-[#FBFDFB] border ${SOFT_BORDER} rounded-md p-5 flex flex-col justify-between gap-4`}>
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xs font-semibold text-[var(--color-unife-green-dark)]">
@@ -190,7 +193,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                         `${activeExample.parenthetical.prefix ? activeExample.parenthetical.prefix + ' ' : ''}${activeExample.parenthetical.quoteOrText}${activeExample.parenthetical.citation}${activeExample.parenthetical.suffix ?? ''}`
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--color-unife-green-dark)] bg-white hover:bg-[var(--color-unife-green-soft)] border border-[var(--color-card-border)] rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--color-unife-green-dark)] bg-white hover:bg-[var(--color-unife-green-soft)] border ${SOFT_BORDER} rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer`}
                   >
                     {copiedKey === `par-${guide.id}-${activeExample.id}` ? (
                       <>
@@ -207,7 +210,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                 </div>
 
                 {activeExample.id === 'bloque' ? (
-                  <div className="text-[15px] leading-7 text-[var(--color-ink)] bg-white border border-[var(--color-card-border)] rounded p-4 space-y-2">
+                  <div className={`text-[15px] leading-7 text-[var(--color-ink)] bg-white border ${SOFT_DIVIDER} rounded p-4 space-y-2`}>
                     {activeExample.parenthetical.prefix && (
                       <p>{activeExample.parenthetical.prefix}</p>
                     )}
@@ -219,7 +222,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                     </p>
                   </div>
                 ) : (
-                  <p className="text-[15px] leading-7 text-[var(--color-ink)] bg-white border border-[var(--color-card-border)] rounded p-4">
+                  <p className={`text-[15px] leading-7 text-[var(--color-ink)] bg-white border ${SOFT_DIVIDER} rounded p-4`}>
                     {activeExample.parenthetical.prefix}
                     {activeExample.parenthetical.quoteOrText}
                     <strong className="font-semibold text-[var(--color-unife-green-dark)]">
@@ -236,7 +239,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
             </div>
 
             {/* Narrative Card */}
-            <div className="bg-[#FBFDFB] border-2 border-[var(--color-card-border)] rounded-md p-5 flex flex-col justify-between gap-4">
+            <div className={`bg-[#FBFDFB] border ${SOFT_BORDER} rounded-md p-5 flex flex-col justify-between gap-4`}>
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xs font-semibold text-[var(--color-unife-gold-dark)]">
@@ -250,7 +253,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                         `${activeExample.narrative.leadIn} ${activeExample.narrative.quoteOrText}${activeExample.narrative.citationSuffix}${activeExample.narrative.suffix ?? ''}`
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--color-unife-green-dark)] bg-white hover:bg-[var(--color-unife-green-soft)] border border-[var(--color-card-border)] rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--color-unife-green-dark)] bg-white hover:bg-[var(--color-unife-green-soft)] border ${SOFT_BORDER} rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer`}
                   >
                     {copiedKey === `nar-${guide.id}-${activeExample.id}` ? (
                       <>
@@ -267,7 +270,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                 </div>
 
                 {activeExample.id === 'bloque' ? (
-                  <div className="text-[15px] leading-7 text-[var(--color-ink)] bg-white border border-[var(--color-card-border)] rounded p-4 space-y-2">
+                  <div className={`text-[15px] leading-7 text-[var(--color-ink)] bg-white border ${SOFT_DIVIDER} rounded p-4 space-y-2`}>
                     <p>
                       <strong className="font-semibold text-[var(--color-unife-gold-dark)]">
                         {activeExample.narrative.leadIn}
@@ -281,7 +284,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                     </p>
                   </div>
                 ) : (
-                  <p className="text-[15px] leading-7 text-[var(--color-ink)] bg-white border border-[var(--color-card-border)] rounded p-4">
+                  <p className={`text-[15px] leading-7 text-[var(--color-ink)] bg-white border ${SOFT_DIVIDER} rounded p-4`}>
                     <strong className="font-semibold text-[var(--color-unife-gold-dark)]">
                       {activeExample.narrative.leadIn}
                     </strong>
@@ -306,7 +309,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
       {/* SECCIÓN 2: REGLAS SEGÚN CANTIDAD DE AUTORES                          */}
       {/* =================================================================== */}
       <section aria-labelledby="heading-authors" className="space-y-5">
-        <div className="space-y-1 border-b border-[var(--color-hairline)] pb-4">
+        <div className={`space-y-1 border-b ${SOFT_DIVIDER} pb-4`}>
           <div className="flex items-center gap-2 text-xs font-semibold text-[var(--color-unife-green)]">
             <Users className="w-4 h-4" aria-hidden="true" />
             <span>Apartado 2 de 3</span>
@@ -330,10 +333,10 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
         </div>
 
         {/* Desktop Table */}
-        <div className="hidden lg:block bg-white border-2 border-[var(--color-card-border)] rounded-lg overflow-hidden">
+        <div className={`hidden lg:block bg-white border ${SOFT_BORDER} rounded-lg overflow-hidden`}>
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[var(--color-unife-green-soft)] border-b-2 border-[var(--color-card-border)] text-xs font-semibold text-[var(--color-unife-green-dark)]">
+              <tr className={`bg-[var(--color-unife-green-soft)] border-b ${SOFT_BORDER} text-xs font-semibold text-[var(--color-unife-green-dark)]`}>
                 <th className="py-3.5 px-4 w-[18%]">
                   {guide.id === 'citas_especiales' ? 'Caso / Situación' : 'Cantidad de autores'}
                 </th>
@@ -342,7 +345,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                 <th className="py-3.5 px-4 w-[42%]">Cómo va en la lista de referencias</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--color-hairline)] text-sm">
+            <tbody className="divide-y divide-[#dce6e0] text-sm">
               {guide.authorRules.map((row, idx) => (
                 <tr key={idx} className="hover:bg-[#F9FBF9] transition-colors align-top">
                   <td className="py-4 px-4">
@@ -364,7 +367,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                     {row.additionalReferences?.map((extraRef, eIdx) => (
                       <div
                         key={eIdx}
-                        className="apa-hanging-indent mt-2 pt-2 border-t border-[var(--color-hairline)]"
+                        className={`apa-hanging-indent mt-2 pt-2 border-t ${SOFT_DIVIDER}`}
                       >
                         <RichCitationText segments={extraRef} />
                       </div>
@@ -381,7 +384,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
           {guide.authorRules.map((row, idx) => (
             <div
               key={idx}
-              className="bg-white border-2 border-[var(--color-card-border)] rounded-lg p-5 space-y-3"
+              className={`bg-white border ${SOFT_BORDER} rounded-lg p-5 space-y-3`}
             >
               <div>
                 <h4 className="font-semibold text-[var(--color-ink)] text-base">{row.countLabel}</h4>
@@ -389,7 +392,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                   {row.ruleSummary}
                 </p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[var(--color-hairline)]">
+              <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t ${SOFT_DIVIDER}`}>
                 <div>
                   <div className="text-xs text-[var(--color-ink-muted)] mb-1">Cita parentética</div>
                   <div className="font-mono text-xs text-[var(--color-unife-green-dark)]">
@@ -403,7 +406,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                   </div>
                 </div>
               </div>
-              <div className="pt-2 border-t border-[var(--color-hairline)]">
+              <div className={`pt-2 border-t ${SOFT_DIVIDER}`}>
                 <div className="text-xs text-[var(--color-ink-muted)] mb-1.5">Referencia</div>
                 <div className="text-sm leading-relaxed text-[var(--color-ink)] apa-hanging-indent break-words">
                   <RichCitationText segments={row.referenceExample} />
@@ -411,7 +414,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                 {row.additionalReferences?.map((extraRef, eIdx) => (
                   <div
                     key={eIdx}
-                    className="text-sm leading-relaxed text-[var(--color-ink)] apa-hanging-indent break-words mt-2 pt-2 border-t border-[var(--color-hairline)]"
+                    className={`text-sm leading-relaxed text-[var(--color-ink)] apa-hanging-indent break-words mt-2 pt-2 border-t ${SOFT_DIVIDER}`}
                   >
                     <RichCitationText segments={extraRef} />
                   </div>
@@ -426,7 +429,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
       {/* SECCIÓN 3: CÓMO ARMAR LA REFERENCIA FINAL                            */}
       {/* =================================================================== */}
       <section aria-labelledby="heading-formula" className="space-y-6">
-        <div className="space-y-1 border-b border-[var(--color-hairline)] pb-4">
+        <div className={`space-y-1 border-b ${SOFT_DIVIDER} pb-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-[var(--color-unife-green)]">
             <ListChecks className="w-4 h-4" aria-hidden="true" />
             <span>Apartado 3 de 3</span>
@@ -437,7 +440,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
         </div>
 
         {/* Visual Step-by-Step Formula */}
-        <div className="bg-white border-2 border-[var(--color-card-border)] rounded-lg p-6 space-y-6">
+        <div className={`bg-white border ${SOFT_BORDER} rounded-lg p-6 space-y-6`}>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <h4 className="text-base font-bold text-[var(--color-ink)]">
               {guide.formula.summaryLabel}
@@ -448,15 +451,15 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
           </div>
 
           {/* Assembled Visual Formula Ribbon */}
-          <div className="bg-[#F4F8F5] border-2 border-[var(--color-card-border)] rounded-md p-5">
+          <div className={`bg-[#F4F8F5] border ${SOFT_BORDER} rounded-md p-5`}>
             <div className="flex flex-wrap items-baseline gap-y-3 gap-x-1.5 text-[15px] sm:text-base leading-relaxed">
               {guide.formula.tokens.map((token, idx) => (
                 <span key={idx} className="inline-flex items-baseline">
                   <span
                     className={`px-2 py-0.5 rounded border ${
                       token.italic
-                        ? 'bg-[var(--color-unife-gold-soft)] border-[var(--color-unife-gold)]/55 text-[var(--color-unife-gold-dark)] italic font-medium'
-                        : 'bg-white border-[var(--color-card-border)] text-[var(--color-ink)] font-medium'
+                        ? 'bg-[var(--color-unife-gold-soft)] border-[#e3d2a8] text-[var(--color-unife-gold-dark)] italic font-medium'
+                        : `bg-white ${SOFT_BORDER} text-[var(--color-ink)] font-medium`
                     }`}
                   >
                     {token.template}
@@ -476,7 +479,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
             {guide.formula.tokens.map((token, idx) => (
               <div
                 key={idx}
-                className="bg-[#FBFDFB] border-2 border-[var(--color-card-border)] rounded-md p-4 space-y-1.5"
+                className={`bg-[#FBFDFB] border ${SOFT_BORDER} rounded-md p-4 space-y-1.5`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[var(--color-unife-green-dark)] tabular-nums">
@@ -502,7 +505,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
           </div>
 
           {/* Key visual punctuation notes */}
-          <ul className="space-y-2 pt-2 border-t border-[var(--color-hairline)] text-sm text-[var(--color-ink-muted)]">
+          <ul className={`space-y-2 pt-2 border-t ${SOFT_DIVIDER} text-sm text-[var(--color-ink-muted)]`}>
             {guide.formula.visualRules.map((rule, idx) => (
               <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
                 <span
@@ -528,7 +531,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
               return (
                 <div
                   key={idx}
-                  className="bg-white border-2 border-[var(--color-card-border)] rounded-lg p-5 sm:p-6 space-y-4"
+                  className={`bg-white border ${SOFT_BORDER} rounded-lg p-5 sm:p-6 space-y-4`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div className="space-y-0.5">
@@ -548,7 +551,7 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                       className={`inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-unife-green)] ${
                         isCopied
                           ? 'bg-[var(--color-unife-green)] text-white'
-                          : 'bg-[var(--color-unife-green-soft)] text-[var(--color-unife-green-dark)] hover:bg-[#DFECE3] border-2 border-[var(--color-unife-green)]/40'
+                          : 'bg-[var(--color-unife-green-soft)] text-[var(--color-unife-green-dark)] hover:bg-[#DFECE3] border border-[#b6cfc0]'
                       }`}
                     >
                       {isCopied ? (
@@ -569,14 +572,14 @@ export const GuideSectionView: React.FC<GuideSectionViewProps> = ({ guide, onGoT
                     </button>
                   </div>
 
-                  <div className="bg-[#F9FBF9] border-2 border-[var(--color-card-border)] rounded-md p-4 text-[15px] leading-7 text-[var(--color-ink)] space-y-2.5 break-words">
+                  <div className={`bg-[#F9FBF9] border ${SOFT_BORDER} rounded-md p-4 text-[15px] leading-7 text-[var(--color-ink)] space-y-2.5 break-words`}>
                     <div className="apa-hanging-indent">
                       <RichCitationText segments={ex.segments} />
                     </div>
                     {ex.additionalReferences?.map((extraRef, eIdx) => (
                       <div
                         key={eIdx}
-                        className="apa-hanging-indent pt-2.5 border-t border-[var(--color-hairline)]"
+                        className={`apa-hanging-indent pt-2.5 border-t ${SOFT_DIVIDER}`}
                       >
                         <RichCitationText segments={extraRef} />
                       </div>
