@@ -59,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
           <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-md overflow-hidden bg-[#007A33] shrink-0 border border-[var(--color-unife-green)]/20 flex items-center justify-center">
             {!logoError ? (
               <img
-                src="/assets/aistudio/LOGO_UNIFE_db8fb9ed.jpg"
+                src="https://bibliotecaunife.github.io/logounife/Escudo%20UNIFE.jpg"
                 alt="Logo institucional UNIFÉ"
                 referrerPolicy="no-referrer"
                 onError={() => setLogoError(true)}
