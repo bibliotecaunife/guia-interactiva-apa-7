@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/Generar-Referencia-APA7/',
+    base: '/guia-interactiva-apa-7/',
     plugins: [
       react(),
       tailwindcss(),
