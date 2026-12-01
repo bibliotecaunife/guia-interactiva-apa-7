@@ -81,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
 
         <div className="hidden md:flex items-center gap-4 shrink-0">
           <a
-            href="/assets/aistudio/APA_7._Manual_de_trabajo_para_UNIF_-_Dra_Figueroa_998867ec.pdf"
+            href="https://bibliotecaunife.github.io/Normas/APA7.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs font-semibold text-[var(--color-unife-green-dark)] hover:underline whitespace-nowrap animate-manual-fade"
